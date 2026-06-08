@@ -29,7 +29,7 @@ export class WorldScene extends Scene {
     solids.push(this.addLedge(1180, 540, 180));
     solids.push(this.addLedge(2350, 500, 200));
 
-    // Title + accent stripe.
+    // Zone title.
     this.add.text(40, 40, z.title, {
       fontFamily: 'Comic Neue, cursive', fontSize: '22px', color: '#1a1a1a'
     }).setScrollFactor(0.4);
@@ -47,7 +47,7 @@ export class WorldScene extends Scene {
     // surface is the Read-mode HTML per spec; in-game we open in a new tab.)
     for (const l of z.links) {
       const t = this.add.text(l.x, l.y, l.label, {
-        fontFamily: 'Comic Neue, cursive', fontSize: '18px', color: '#2a9d8f'
+        fontFamily: 'Comic Neue, cursive', fontSize: '18px', color: z.accent
       }).setOrigin(0.5).setInteractive({ useHandCursor: true });
       t.on('pointerdown', () => window.open(l.url, '_blank', 'noopener'));
     }
