@@ -3,6 +3,8 @@ import { failsafeZone, TOTAL_FACTS } from '../../content/zones';
 import { progress } from '../../state/progress';
 import { Player } from '../objects/Player';
 import { TEX, speechBubble } from '../objects/kit';
+import { SIZE, SPACING, TYPE, COLOR } from '../../design/tokens';
+import { below, bottom, type Box } from '../objects/layout';
 import { EVT } from '../events';
 
 export class WorldScene extends Scene {
@@ -92,23 +94,27 @@ export class WorldScene extends Scene {
   private buildHomageEgg() {
     const egg = failsafeZone.eggs.find(e => e.id === 'homage')!;
     const z = failsafeZone;
-    const GAP = 28;   // min-gap between elements (art-direction rule: 0.75×width, floor 24)
+    const asBox = (c: Phaser.GameObjects.Container): Box => ({ x: c.x, y: c.y, width: c.width, height: c.height });
 
-    // Two stick figures, separated by >= GAP (sprites are ~38px wide at 0.8 scale).
-    this.add.image(egg.x - 98, z.ground - 32, TEX.PLAYER).setScale(0.8);
-    this.add.image(egg.x - 32, z.ground - 32, TEX.PLAYER).setScale(0.8).setFlipX(true).setAlpha(0.6);
+    // Two stick figures, SPACING.peerGap apart (tokens-driven, no magic numbers).
+    const fy = z.ground - 32;
+    this.add.image(egg.x - 98, fy, TEX.PLAYER).setScale(0.8);
+    this.add.image(egg.x - 98 + SIZE.figure.w + SPACING.peerGap, fy, TEX.PLAYER)
+      .setScale(0.8).setFlipX(true).setAlpha(0.6);
 
-    // Dialogue as a vertical exchange, laid out width-aware so the bubbles can
-    // never collide: the reply is placed off bubble 1's *measured* box, not a
-    // fixed offset (the old bug pinned both bubbles to the same y -> overlap).
-    const ask = speechBubble(this, egg.x - 30, z.ground - 150, "isn't this just a rip-off of that hoverboard comic?");
+    // Dialogue as a top->bottom exchange. The reply is placed *off bubble 1's
+    // measured box* via the layout primitive, so "two bubbles on the same y"
+    // (the old overlap bug) is now structurally impossible.
+    const ask = speechBubble(this, egg.x - 30, z.ground - 170, "isn't this just a rip-off of that hoverboard comic?");
     const reply = speechBubble(this, 0, 0, 'yeah. got a link?');
-    reply.setPosition(ask.x + 40, ask.y + ask.height + GAP);
+    const rp = below(asBox(ask), reply.width, reply.height, SPACING.peerGap, 40);
+    reply.setPosition(rp.x, rp.y);
 
-    // "here ->" sits below the reply, clear of both bubbles and the figures.
-    const link = this.add.text(reply.x + reply.width / 2, reply.y + reply.height + 14, egg.label, {
-      fontFamily: 'Comic Neue, cursive', fontSize: '22px', color: '#e53e3e'
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    // "here ->" a clean SPACING.clearance below the reply (top-anchored).
+    const rb = asBox(reply);
+    const link = this.add.text(rb.x + rb.width / 2, bottom(rb) + SPACING.clearance, egg.label, {
+      fontFamily: 'Comic Neue, cursive', fontSize: `${TYPE.title}px`, color: COLOR.red
+    }).setOrigin(0.5, 0).setInteractive({ useHandCursor: true });
     link.on('pointerdown', () => {
       window.open(egg.url!, '_blank', 'noopener');
       if (progress.collectEgg(egg.id)) {
