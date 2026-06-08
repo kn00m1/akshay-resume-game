@@ -1,0 +1,251 @@
+<!--
+  resume-builder template — copy this file, fill {{PLACEHOLDERS}}, never modify <style>.
+  All CSS below is an invariant: font stack, sizes, colors, print rules are tuned for
+  ATS parsing + single-page A4 print. Changing them can break scoring or page fit.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay Rawat - Resume</title>
+<style>
+  /* ── Reset & Base ──────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Calibri, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.25;
+    color: #1a1a1a;
+    background: #f5f5f5;
+  }
+
+  /* ── Page Container ────────────────────────── */
+  .resume {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 28px 40px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  /* ── Contact Header ────────────────────────── */
+  .contact-header { text-align: center; margin-bottom: 22px; }
+
+  .contact-header h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: #1a365d;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .contact-tagline {
+    font-size: 10.5pt;
+    color: #4a5568;
+    margin-bottom: 2px;
+  }
+
+  .contact-details {
+    font-size: 10pt;
+    color: #2d3748;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+
+  .contact-details a { color: #1a365d; text-decoration: none; }
+  .contact-details a:hover { text-decoration: underline; }
+  .contact-sep { color: #a0aec0; }
+
+  /* ── Section Headings ──────────────────────── */
+  .section-title {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #1a365d;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-bottom: 2px solid #1a365d;
+    padding-bottom: 2px;
+    margin-top: 7px;
+    margin-bottom: 3px;
+  }
+
+  /* ── Entry Row (title left, date right) ───── */
+  .entry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+  }
+
+  .entry-title { font-size: 11pt; font-weight: 700; color: #1a1a1a; }
+  .entry-subtitle { font-size: 10.5pt; color: #4a5568; font-style: italic; }
+  .entry-date { font-size: 10pt; color: #4a5568; white-space: nowrap; flex-shrink: 0; }
+  .entry-location { font-size: 10pt; color: #718096; margin-bottom: 4px; }
+
+  /* ── Bullet Lists ──────────────────────────── */
+  .entry-bullets {
+    list-style: disc;
+    margin-left: 18px;
+    margin-bottom: 4px;
+  }
+  .entry-bullets li { margin-bottom: 0px; line-height: 1.25; }
+
+  /* ── Skills Section ────────────────────────── */
+  .skills-grid { margin-bottom: 4px; }
+  .skill-row { display: flex; margin-bottom: 2px; line-height: 1.25; }
+  .skill-category {
+    font-weight: 700;
+    min-width: 170px;
+    flex-shrink: 0;
+    color: #2d3748;
+  }
+  .skill-items { color: #1a1a1a; }
+
+  /* ── Education Detail ──────────────────────── */
+  .edu-detail { font-size: 10.5pt; color: #4a5568; margin-bottom: 2px; }
+
+  /* ── Extracurriculars ──────────────────────── */
+  .extra-list { list-style: disc; margin-left: 18px; }
+  .extra-list li { margin-bottom: 1px; }
+
+  /* ── Print Styles ──────────────────────────── */
+  @media print {
+    @page { size: A4; margin: 8mm 10mm 8mm 10mm; }
+
+    body {
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .resume { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+
+    .section-title { page-break-after: avoid; }
+    .entry-row, .entry-bullets { page-break-inside: avoid; }
+    .contact-details a { text-decoration: none; color: #1a365d; }
+
+    /* Avoid orphaned headings at bottom of page */
+    .section-title + .entry-row,
+    .section-title + .skills-grid,
+    .section-title + .extra-list,
+    .section-title + p {
+      page-break-before: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <!-- ═══ CONTACT INFO ═══════════════════════ -->
+  <div class="contact-header">
+    <h1>Akshay Rawat</h1>
+    <div class="contact-tagline">AI Engineer — Agentic Systems, LLM Applications &amp; MCP Tooling</div>
+    <div class="contact-details">
+      <span>hey@akshayraw.com</span>
+      <span class="contact-sep">|</span>
+      <span>+91-7838877270</span>
+      <span class="contact-sep">|</span>
+      <a href="https://github.com/kn00m1" target="_blank">github.com/kn00m1</a>
+      <span class="contact-sep">|</span>
+      <a href="https://aiportfolio.akshayraw.com" target="_blank">aiportfolio.akshayraw.com</a>
+      <span class="contact-sep">|</span>
+      <a href="https://www.linkedin.com/in/akshayraw" target="_blank">linkedin.com/in/akshayraw</a>
+      <span class="contact-sep">|</span>
+      <span>New Delhi, India &middot; Remote</span>
+    </div>
+  </div>
+
+  <!-- ═══ PROFESSIONAL SUMMARY ═══════════════ -->
+  <div class="section-title">Professional Summary</div>
+  <p>AI Engineer and creative technologist with a 15-year technology career — the last three years building production LLM agents, MCP servers, and evaluation pipelines. Works across the full LLM stack in Python, TypeScript, and Rust: prompt and tool design, RAG, multi-agent orchestration, the Model Context Protocol (MCP), vector databases (Pinecone), local-model inference (Ollama), and eval-driven model selection. Seeking an AI Engineer / Agentic AI Engineer role to design, build, and operate autonomous agents, RAG pipelines, and LLM-powered products in production.</p>
+
+  <!-- ═══ EXPERIENCE ═════════════════════════ -->
+  <div class="section-title">Experience</div>
+
+  <div class="entry-row">
+    <span class="entry-title">Om Aura Media — Founder &amp; AI / Automation Lead</span>
+    <span class="entry-date">Jan 2026 – Present</span>
+  </div>
+  <div class="entry-location">Houston, TX · Remote</div>
+  <ul class="entry-bullets">
+    <li>Built a cross-platform Meta automation CLI in Python managing Ads, Pages, Instagram, and Threads across 16 business pages, plus an AI cold-email lead-generation pipeline on self-hosted infrastructure feeding Notion.</li>
+    <li>Deliver AI-driven media and marketing systems for a portfolio of clients — interactive Three.js / WebGL experiences, Next.js + Cloudflare sites, and multi-model research synthesis for positioning and outreach.</li>
+  </ul>
+
+  <div class="entry-row">
+    <span class="entry-title">Failsafe Solutions — Founder &amp; AI Engineer</span>
+    <span class="entry-date">Oct 2023 – Present</span>
+  </div>
+  <div class="entry-location">New Delhi, India · Hybrid</div>
+  <ul class="entry-bullets">
+    <li>Locate automation bottlenecks in client processes and resolve them with AI and code; shipped three production MCP (Model Context Protocol) servers in Python (FastMCP) and Rust, exposing web search, search-analytics, and multi-LLM routing as callable tools to Claude-based agents.</li>
+    <li>Built an eval-driven model-selection pipeline benchmarking local LLMs (qwen, gemma, llama on Ollama) against golden sets, replacing Claude Sonnet for note classification at 1.00 vs 0.93 accuracy and ~27× faster per item.</li>
+    <li>Shipped a fully-local macOS dictation app (Whisper Large v3 Turbo + Ollama refinement) at ~1.5s latency, and an AI scam-honeypot (Python, Firebase, keyless WIF CI/CD) presented at the GUVI India AI Impact Buildathon.</li>
+  </ul>
+
+  <div class="entry-row">
+    <span class="entry-title">Freelance — Creative Director &amp; Technologist</span>
+    <span class="entry-date">Oct 2018 – Present</span>
+  </div>
+  <div class="entry-location" style="margin-bottom: 6px;">New Delhi, India · Hybrid — AI-assisted brand &amp; media production (photo, video, web) for brands and influencers.</div>
+
+  <div class="entry-row">
+    <span class="entry-title">HeyMojo — Chatbot Developer</span>
+    <span class="entry-date">Apr 2018 – Aug 2018</span>
+  </div>
+  <div class="entry-location">Gurugram, India · On-site</div>
+  <ul class="entry-bullets">
+    <li>Engineered AI-driven conversational chatbots for the hospitality sector on web and Facebook Messenger, lifting customer engagement, and built the company website and marketing content.</li>
+  </ul>
+
+  <div class="entry-row">
+    <span class="entry-title">DXC Technology — Solution Architect / Specialist</span>
+    <span class="entry-date">Sep 2013 – Nov 2015</span>
+  </div>
+  <div class="entry-location">Noida, India</div>
+  <ul class="entry-bullets">
+    <li>Designed pre-sales IT-infrastructure solutions for enterprise clients (AIA, Rolls-Royce) totaling $2M in individual sales; authored RFP/RFS proposals, built cost models, and tooling for a large-scale Windows Server migration.</li>
+  </ul>
+
+  <!-- ═══ EDUCATION ══════════════════════════ -->
+  <div class="section-title">Education</div>
+  <div class="entry-row">
+    <span class="entry-title">Dehradun Institute of Technology</span>
+    <span class="entry-date">2009 – 2013</span>
+  </div>
+  <div class="edu-detail" style="margin-bottom: 2px;">B.Tech, Computer Science — First Division</div>
+
+  <!-- ═══ SKILLS ═════════════════════════════ -->
+  <div class="section-title">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-row">
+      <span class="skill-category">AI / Agent Engineering:</span>
+      <span class="skill-items">Python · LLM application development · AI agents &amp; multi-agent orchestration · RAG · Model Context Protocol (MCP) · prompt &amp; tool design · model evaluation (evals) · vector databases (Pinecone) · AI automation</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Models &amp; AI Tooling:</span>
+      <span class="skill-items">Claude (Anthropic API) · Gemini · OpenAI · local LLMs (Ollama: qwen / gemma / llama) · Whisper (whisper.cpp) · embeddings · conversational AI / chatbots</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">Engineering &amp; Infra:</span>
+      <span class="skill-items">TypeScript · Rust · FastMCP / FastAPI · Next.js · Three.js / React Three Fiber · Docker · Cloudflare (Pages / Workers / D1) · Firebase · GCP Vertex AI · CI/CD (GitHub Actions)</span>
+    </div>
+  </div>
+
+  <!-- ═══ INTERESTS & LANGUAGES ══════════════ -->
+  <div class="section-title">Interests &amp; Languages</div>
+  <ul class="extra-list">
+    <li>Security research &amp; bug bounty (HackerOne, Bugcrowd, Intigriti) | generative 3D | travel photography &nbsp;·&nbsp; <strong>Languages:</strong> English (fluent), Hindi (native)</li>
+  </ul>
+
+</div><!-- /.resume -->
+
+</body>
+</html>

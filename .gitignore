@@ -23,5 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Résumé copies are build artifacts — the canonical files live at the project root.
-public/resume/
+# NOTE: public/resume/ is intentionally COMMITTED (a résumé snapshot) so that
+# git-connected CI builds are self-contained. `npm run copy-resume` refreshes it
+# from the canonical files at the PARA project root.
