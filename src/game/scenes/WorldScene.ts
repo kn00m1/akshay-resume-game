@@ -92,13 +92,21 @@ export class WorldScene extends Scene {
   private buildHomageEgg() {
     const egg = failsafeZone.eggs.find(e => e.id === 'homage')!;
     const z = failsafeZone;
-    // two stick figures (reuse the player texture, one flipped + faded)
-    this.add.image(egg.x - 70, z.ground - 32, TEX.PLAYER).setScale(0.8);
-    this.add.image(egg.x - 20, z.ground - 32, TEX.PLAYER).setScale(0.8).setFlipX(true).setAlpha(0.6);
-    speechBubble(this, egg.x - 70, z.ground - 70, "isn't this just a rip-off of that hoverboard comic?");
-    speechBubble(this, egg.x + 60, z.ground - 70, 'yeah. got a link?');
+    const GAP = 28;   // min-gap between elements (art-direction rule: 0.75×width, floor 24)
 
-    const link = this.add.text(egg.x, z.ground - 120, egg.label, {
+    // Two stick figures, separated by >= GAP (sprites are ~38px wide at 0.8 scale).
+    this.add.image(egg.x - 98, z.ground - 32, TEX.PLAYER).setScale(0.8);
+    this.add.image(egg.x - 32, z.ground - 32, TEX.PLAYER).setScale(0.8).setFlipX(true).setAlpha(0.6);
+
+    // Dialogue as a vertical exchange, laid out width-aware so the bubbles can
+    // never collide: the reply is placed off bubble 1's *measured* box, not a
+    // fixed offset (the old bug pinned both bubbles to the same y -> overlap).
+    const ask = speechBubble(this, egg.x - 30, z.ground - 150, "isn't this just a rip-off of that hoverboard comic?");
+    const reply = speechBubble(this, 0, 0, 'yeah. got a link?');
+    reply.setPosition(ask.x + 40, ask.y + ask.height + GAP);
+
+    // "here ->" sits below the reply, clear of both bubbles and the figures.
+    const link = this.add.text(reply.x + reply.width / 2, reply.y + reply.height + 14, egg.label, {
       fontFamily: 'Comic Neue, cursive', fontSize: '22px', color: '#e53e3e'
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     link.on('pointerdown', () => {
